@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { CategoryCard } from "@/components/CategoryCard";
 import { categories } from "@/data/product";
+import Link from "next/link";
 export default function Home() {
   return (
     <div className="bg-white text-black min-h-screen">
@@ -54,6 +55,43 @@ export default function Home() {
         ))}
       </section>
       {/* ==== ZX7 Banner ==== */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+  <div className="relative flex flex-col md:flex-row items-center rounded-lg bg-[#D87D4A] overflow-hidden px-10 md:px-20 py-16 md:py-24 text-white">
+
+    {/* Decorative Circles */}
+    {/* <img
+      src="/images/pattern-circles.svg"
+      alt=""
+      className="absolute -left-32 md:-left-16 top-1/2 -translate-y-1/2 w-[550px] opacity-30 pointer-events-none"
+    /> */}
+
+    {/* Speaker Image */}
+    <div className="relative z-10 flex space-x-3 justify-center md:w-1/2 mb-10 md:mb-0">
+      <Image
+        src="/products/speakers/image-speaker-zx9.png"
+        alt="ZX9 Speaker"
+        width={350}
+        height={350}
+        className="object-contain"
+      />
+    </div>
+
+    {/* Text Content */}
+    <div className="relative z-10 md:w-1/2 text-center md:text-left">
+      <h2 className="text-4xl md:text-6xl font-bold uppercase leading-tight mb-6">
+        ZX9 <br /> Speaker
+      </h2>
+
+      <p className="text-white/90 mb-8 max-w-sm mx-auto md:mx-0">
+        Upgrade to premium speakers that are phenomenally built to deliver truly remarkable sound.
+      </p>
+      <Button href="/speakers/zx9" className="bg-black hover:bg-gray-800 transition-colors text-white uppercase tracking-wide px-8 py-4 inline-block font-semibold" >
+        See Product
+      </Button>
+    </div>
+  </div>
+</section>
+
       <section className="max-w-6xl mx-auto px-6 py-16">
         <div className="relative rounded-lg overflow-hidden h-[300px] md:h-[350px]">
           <Image
