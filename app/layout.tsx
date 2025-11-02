@@ -4,6 +4,8 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BrandStory } from "@/components/BrandStory";
+import { CartProvider } from "@/context/cartContext";
+
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -23,6 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <CartProvider>
       <Header />
       <body
         className={`${manrope.variable}`}
@@ -31,6 +34,7 @@ export default function RootLayout({
       </body>
       <BrandStory/>
       <Footer />
+      </CartProvider>
     </html>
   );
 }

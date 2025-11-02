@@ -1,12 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { CartModal } from "./CartModal";
+import { useCart } from "@/context/cartContext";
+
 
 export default function Header() {
-  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const { cart } = useCart();
+  const pathname = usePathname();
 
   const navItems = [
     { href: "/", label: "HOME" },
@@ -14,6 +19,9 @@ export default function Header() {
     { href: "/speakers", label: "SPEAKERS" },
     { href: "/earphones", label: "EARPHONES" },
   ];
+
+  // Calculate total items in cart
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <>
@@ -51,15 +59,28 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Cart */}
-          <Link href="/cart" className="relative">
+          {/* Cart Button */}
+          <button
+            onClick={() => setCartOpen(!cartOpen)}
+            className="relative"
+            aria-label="Open cart"
+          >
             <svg className="w-6 h-6" fill="none" stroke="white" viewBox="0 0 24 24">
               <path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m2 2a2 2 0 100-4 2 2 0 000 4z"/>
             </svg>
-          </Link>
+            {/* Cart Badge */}
+            {totalItems > 0 && (
+              <span className="absolute -top-2 -right-2 bg-orange-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                {totalItems}
+              </span>
+            )}
+          </button>
 
         </div>
       </header>
+
+      {/* Cart Modal */}
+      <CartModal isOpen={cartOpen} onClose={() => setCartOpen(false)} />
 
       {/* Mobile Drawer */}
       <div

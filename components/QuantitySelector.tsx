@@ -19,7 +19,7 @@ export function QuantitySelector({
       >
         -
       </button>
-      <span className="px-4 font-bold">{quantity}</span>
+      <span className="px-4 font-bold text-black">{quantity}</span>
       <button
         onClick={increase}
         className="text-gray-500 hover:text-orange-600 px-3 py-2 font-bold"
@@ -28,4 +28,4 @@ export function QuantitySelector({
       </button>
     </div>
   );
-}
+} 

@@ -13,8 +13,6 @@ export default async function ProductPageWrapper({ params }: Props) {
   // If params is a Promise, unwrap it first (for experimental server component behavior)
   const {slug} = await params; // unwrap if needed
   const product = products.find(p => p.slug === slug);
-  console.log("Fetched product for slug:", slug, product);
-  if (!product) return <p>Product not found</p>;
-    console.log("Rendering product page for:", product.name);
+  if (!product) return <p>Product not found</p>
   return <ProductDetail product={product} />;
 }

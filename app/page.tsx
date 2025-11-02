@@ -34,7 +34,7 @@ export default function Home() {
             </p>
 
             <Button
-              href="/headphones/xx99-mark-ii"
+              href="/product/xx99-mark-ii"
               className="bg-[#D87D4A] hover:bg-[#FBAF85] text-white uppercase tracking-wider px-10 py-4 font-semibold transition-all"
             >
               See Product
@@ -95,7 +95,7 @@ export default function Home() {
       <section className="max-w-6xl mx-auto px-6 py-16">
         <div className="relative rounded-lg overflow-hidden h-[300px] md:h-[350px]">
           <Image
-            src="/images/home/desktop/image-speaker-zx7.jpg"
+            src="/products/speakers/black0.png"
             alt="ZX7 Speaker"
             fill
             className="object-cover"
@@ -107,7 +107,7 @@ export default function Home() {
                 ZX7 Speaker
               </h2>
               <Button
-                href="/speakers/zx7"
+                href="/product/zx9"
                 className="border border-black hover:bg-black hover:text-white font-semibold uppercase tracking-wider px-8 py-3 transition-colors"
               >
                 See Product
@@ -134,7 +134,7 @@ export default function Home() {
             </h2>
 
             <Button
-              href="/earphones/yx1"
+              href="/product/yx1"
               className="border-2 border-black hover:bg-black hover:text-white font-bold uppercase tracking-wider px-8 py-3 transition-colors"
             >
               See Product
