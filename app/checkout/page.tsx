@@ -5,6 +5,9 @@ import { useCart } from "@/context/cartContext";
 import { OrderSummary } from "@/components/OrderSummary";
 import { Input } from "@/components/ui/Input";
 import { Radio } from "@/components/ui/Radio";
+import { useMutation } from "convex/react";
+import { api } from "@/convex/_generated/api";
+import OrderConfirmationModal from "@/components/OrderconfirmationModal";
 
 interface FormData {
   name: string;
@@ -21,7 +24,12 @@ interface FormData {
 
 export default function CheckoutPage() {
   const { cart, totalPrice, clearCart } = useCart();
-
+  const SHIPPING_COST = 50;
+  const VAT_RATE = 0.2;
+  const vat = Math.round(totalPrice * VAT_RATE);
+  const grandTotal = totalPrice + SHIPPING_COST + vat;
+  const createOrder = useMutation(api.orders.createOrder);
+  const [showConfirmation, setShowConfirmation] = React.useState(false);
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -126,19 +134,71 @@ export default function CheckoutPage() {
     }
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!validate()) return;
 
     console.log("ORDER DATA:", formData);
     alert("Order placed successfully! ✅");
-    clearCart();
+    setShowConfirmation(true);
+    // clearCart();
+    try {
+      // Validate form data
+      if (!formData.name || !formData.email || !formData.phone) {
+        alert("Please fill in all required fields");
+        return;
+      }
+
+      const orderItems = cart.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+        image: item.image,
+      }));
+
+      // Create order in Convex
+      const result = await createOrder({
+        customerName: formData.name,
+        customerEmail: formData.email,
+        customerPhone: formData.phone,
+        shippingAddress: formData.address,
+        shippingCity: formData.city,
+        shippingZipCode: formData.zipCode,
+        shippingCountry: formData.country,
+        paymentMethod: formData.paymentMethod,
+        items: orderItems,
+        subtotal: totalPrice,
+        shipping: SHIPPING_COST,
+        vat: vat,
+        grandTotal: grandTotal,
+      });
+
+      console.log("Sending email...");
+      const emailResponse = await fetch(
+        `${process.env.NEXT_PUBLIC_CONVEX_URL}/sendOrderEmail`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ orderId: result.orderId }),
+        }
+      );
+
+      const emailResult = await emailResponse.json();
+      console.log("Email response:", emailResult);
+
+      if (!emailResponse.ok) {
+        console.error("Email failed:", emailResult);
+        // Don't fail the order, just log it
+      }
+
+      // Clear cart and show success
+      clearCart();
+      alert(`Order placed successfully! Order #${result.orderNumber}`);
+    } catch (error) {
+      console.error("Checkout error:", error);
+      alert("Failed to place order. Please try again.");
+    }
   };
-
-  const SHIPPING_COST = 50;
-  const VAT_RATE = 0.2;
-  const vat = Math.round(totalPrice * VAT_RATE);
-  const grandTotal = totalPrice + SHIPPING_COST + vat;
-
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4">
       <div className="max-w-7xl mx-auto">
@@ -283,6 +343,13 @@ export default function CheckoutPage() {
           />
         </div>
       </div>
+      {/* Order Confirmation Modal */}
+      <OrderConfirmationModal
+        isOpen={showConfirmation}
+        // orderNumber={orderNumber}
+        grandTotal={grandTotal}
+        onClose={() => setShowConfirmation(false)}
+      />
     </div>
   );
 }
